@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Підписка на розсилку</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="shell" class="card" aria-live="polite">
+    <h1>Підписка на розсилку</h1>
+    <p class="sub">Введіть свій email; форму буде перевірено регулярним виразом.</p>
+
+    <form id="subscribeForm" novalidate>
+      <div class="field">
+        <label for="email">Електронна пошта</label>
+        <div class="input-wrap" id="emailWrap">
+          <input
+            id="email"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            placeholder="name@example.com"
+            aria-describedby="emailHint emailError"
+            required
+          />
+        </div>
+        <div id="emailError" class="error-text">Невірний формат email приклад: name@example.com</div>
+        <div id="emailHint" class="hint">Валідація: ^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$</div>
+      </div>
+
+      <button id="submitBtn" type="submit" aria-label="Підписатися" disabled>Підписатися</button>
+    </form>
+
+    <noscript>
+      <p class="hint">Для роботи форми потрібен JavaScript.</p>
+    </noscript>
+  </main>
+
+  <!-- Success dialog -->
+  <dialog id="successDialog" aria-labelledby="successTitle" aria-describedby="successDesc">
+    <div class="dlg-header">
+      <div class="row">
+        <div class="check" aria-hidden="true">✓</div>
+        <div>
+          <div class="badge">Успішна підписка</div>
+          <h2 id="successTitle" class="dlg-title">Дякуємо за підписку!</h2>
+        </div>
+      </div>
+      <button class="close-btn" id="closeDialogBtn" value="close" formmethod="dialog">Чудово !</button>
+    </div>
+    <div class="dlg-body">
+      <p id="successDesc" class="dlg-desc">Ми надіслали лист підтвердження на адресу:</p>
+      <div class="email-pill"><span id="successEmail">example@example.com</span></div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
